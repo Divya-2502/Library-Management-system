@@ -7,7 +7,7 @@ import AuthContent from './content/AuthContent'
 
 createRoot(document.getElementById('root')).render(
   <AuthContent>
-    <BrowserRouter>
+    <BrowserRouter basename="/Library-Management-system">
       {/* <StrictMode> */}
         <App />
       {/* </StrictMode> */}
