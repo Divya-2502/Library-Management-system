@@ -1,0 +1,107 @@
+body{
+    background-color: #f6f6fe;
+}
+.sidebar-nav{
+    background-color: #000;
+    height: 100vh;
+    position: relative;
+    width: 300px;
+    transition: width 0.25s ease-out;
+}
+.header-bar{
+    display: flex;
+    justify-content: space-between;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    padding: 20px;
+}
+.logo-text{
+    border-bottom: 0.5px solid #6c6c6c;
+    padding: 20px;
+}
+.welcome-username{
+    background-color: #000;
+    color: #fff;
+    border-radius: 1rem;
+    padding: 2rem;
+}
+.content{
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem 1rem;
+}
+.card-bk {
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+.card-desc{
+    color: #416f86;
+}
+.card-bk .col-sm-4{
+    border-radius: 20px;
+    padding: 22px;
+}
+.card-bk .bk-img{
+    background-color: #ecf0b799;
+}
+.card-bk .brw-img{
+    background-color: #84de7726;
+}
+.card-bk .ret-img{
+    background-color: #e4e4e499;
+}
+.recent-activity, .quick-actions{
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    height: 100%;
+}
+.quick-actions-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+.quick-actions-container div{
+    width: calc(50% - 25px);
+    text-align: center;
+    border-radius: 20px;
+    padding: 20px 0;
+}
+.quick-actions-container .addbk-action{
+    background-color: #b7e2f099;
+}
+.quick-actions-container .addmem-action{
+    background-color: #84de7726;
+}
+.quick-actions-container .issueret-action{
+    background-color: #e4e4e499;
+}
+.quick-actions-container .report-action{
+    background-color: #f2ca9999;
+}
+.nodata-div{
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    display: flex;
+    width: auto;
+    margin: auto;
+    height: 75%;
+}
+.sidebar-Image{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+.main-content{
+    flex: 1;
+}
+.sidebar-open-close-icon{
+    cursor: pointer;
+}
+.logout-sidebar{
+    cursor: pointer;
+}
