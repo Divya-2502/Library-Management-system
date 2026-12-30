@@ -99,9 +99,6 @@ body{
 .main-content{
     flex: 1;
 }
-.sidebar-open-close-icon{
-    cursor: pointer;
-}
-.logout-sidebar{
+.sidebar-open-close-icon, .bk-menu, .member-menu, .logout-sidebar{
     cursor: pointer;
 }

@@ -16,6 +16,9 @@ import Returnaction from '../assets/dashboard_images/return-action.png'
 import Reportsaction from '../assets/dashboard_images/reports-action.png'
 import Nodata from '../assets/dashboard_images/no-data.png'
 import SidebarImg from '../assets/dashboard_images/sidebar-bg.png'
+import AddbkmSidebar from '../assets/dashboard_images/add-bm-sidebar.png'
+import ManagebkmSidebar from '../assets/dashboard_images/manage-bm-sidebar.png'
+import DropdownIcon from '../assets/dashboard_images/down-arrow.png'
 // import Welcome from '../assets/dashboard_images/welcome-img.png'
 import '../css/dashboard.css'
 import { useContext, useState } from 'react'
@@ -33,6 +36,7 @@ function Dashboard(){
         logout();
         <Navigate to='/login' replace/>
     }
+    const [dropdown, SetDropdown] = useState('close')
 
     return(
         <div className="d-flex">
@@ -44,8 +48,55 @@ function Dashboard(){
                 </div>
                 <div className='sidebar-lists px-4 mt-4'>
                     <p className='fs-18 mb-4'><span className='pe-3'><img src={DashboardImg} className='img-fluid' alt="dashboard image" /></span><span style={{display: sidebarmenu === "open" ? "inline" : "none"}}>Dashboard</span></p>
-                    <p className='fs-18 mb-4'><span className='pe-3'><img src={Books} className='img-fluid' alt="books image" /></span><span style={{display: sidebarmenu === "open" ? "inline" : "none"}}>Books</span></p>
-                    <p className='fs-18 mb-4'><span className='pe-3'><img src={Member} className='img-fluid' alt="members image" /></span><span style={{display: sidebarmenu === "open" ? "inline" : "none"}}>Members</span></p>
+                    <div className='fs-18 mb-4'>
+                        <div className={`bk-menu ${dropdown==='books'? "open": "close"}`} onClick={() => {SetDropdown(prev =>prev === 'books' ? '' : 'books');}}>
+                            <span className='pe-3'>
+                                <img src={Books} className='img-fluid' alt="books image" />
+                            </span>
+                            <span style={{display: sidebarmenu === "open" ? "inline" : "none"}}>Books</span>
+                            <span className='pe-3 float-end'>
+                                <img src={DropdownIcon} className='img-fluid' alt="Add Member"/>
+                            </span>
+                        </div>
+                        <div className={`ps-4 mt-2 ${dropdown==='books'? "d-block": "d-none"}`}>
+                            <p className='mb-2'>
+                                <span className='pe-3'>
+                                    <img src={AddbkmSidebar} className='img-fluid' alt="Add Book" width='18px' height='18px'/>
+                                </span>
+                                <span className='fs-16'>Add Book</span>
+                            </p>
+                            <p className='mb-2'>
+                            <span className='pe-3'>
+                                    <img src={ManagebkmSidebar} className='img-fluid' alt="Manage Books" width='18px' height='18px'/>
+                                </span>
+                                <span className='fs-16'>Manage Books</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div className='fs-18 mb-4'>
+                        <div className={`member-menu ${dropdown==='members' ? "open" : "close"}`} onClick={() => {SetDropdown(prev =>prev === 'members' ? '' : 'members');}}>
+                            <span className='pe-3'>
+                            <img src={Member} className='img-fluid' alt="members image" /></span>
+                            <span style={{display: sidebarmenu === "open" ? "inline" : "none"}}>Members</span>
+                            <span className='pe-3 float-end'>
+                                    <img src={DropdownIcon} className='img-fluid' alt="Add Member"/>
+                            </span>
+                        </div>
+                        <div className={`ps-4 mt-2 ${dropdown==='members'? "d-block": "d-none"}`}>
+                            <p className='mb-2'>
+                                <span className='pe-3'>
+                                    <img src={AddbkmSidebar} className='img-fluid' alt="Add Member" width='18px' height='18px'/>
+                                </span>
+                                <span className='fs-16'>Add Member</span>
+                            </p>
+                            <p className='mb-2'>
+                                <span className='pe-3'>
+                                    <img src={ManagebkmSidebar} className='img-fluid' alt="Add Members" width='18px' height='18px'/>
+                                </span>
+                                <span className='fs-16'>Add Members</span>
+                            </p>
+                        </div>
+                    </div>
                     <p className='fs-18 mb-4'><span className='pe-3'><img src={Return} className='img-fluid' alt="return image" /></span><span style={{display: sidebarmenu === "open" ? "inline" : "none"}}>Issue/Return</span></p>
                     <p className='fs-18 mb-4'><span className='pe-3'><img src={Search} className='img-fluid' alt="search image" /></span><span style={{display: sidebarmenu === "open" ? "inline" : "none"}}>Search</span></p>
                     <p className='fs-18 mb-4 logout-sidebar' onClick={logoutclick}><span className='pe-3'><img src={Logout} className='img-fluid' alt="logout image" /></span><span style={{display: sidebarmenu === "open" ? "inline" : "none"}}>Logout</span></p>
